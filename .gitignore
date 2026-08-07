@@ -1,0 +1,59 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+
+# =========================
+# Jupyter
+# =========================
+.ipynb_checkpoints/
+
+# =========================
+# Virtual environments
+# =========================
+.venv/
+venv/
+env/
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# IDE / OS
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# =========================
+# Raw / private data
+# =========================
+data/raw/
+
+# Keep data documentation
+!data/README.md
+
+# =========================
+# Model artifacts
+# =========================
+models/*.cbm
+models/*.pkl
+models/*.pickle
+models/*.joblib
+
+# Keep model documentation
+!models/README.md
+
+# =========================
+# Temporary / generated files
+# =========================
+*.tmp
+*.temp
+*.log
