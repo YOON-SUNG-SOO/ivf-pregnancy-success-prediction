@@ -1,0 +1,3 @@
+﻿strategy,roc_auc,pr_auc,brier,delta_roc_auc_vs_all,delta_pr_auc_vs_all,delta_brier_vs_all,decision
+ALL_single,0.742244,0.452469,0.16542,0.0,0.0,0.0,Selected
+Rule_based_subgroup,0.741579,0.452423,0.165609,-0.000665,-4.6e-05,0.000189,Rejected

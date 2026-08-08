@@ -1,0 +1,7 @@
+﻿metric,value
+ROC-AUC,0.742208
+PR-AUC,0.45251
+Model Brier Score,0.165423
+Baseline Brier Score,0.191607
+Brier Skill Score,0.136651
+Observed Positive Rate,0.258353
