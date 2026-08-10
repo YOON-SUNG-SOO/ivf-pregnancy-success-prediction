@@ -889,12 +889,12 @@ GPU가 없는 환경에서도 CPU 설정으로 변경하여 실행할 수 있지
 
 | 구분 | 파일 | 주요 목적 |
 |---|---|---|
-| 최종 모델 비교 | [`model_comparison.png`](reports/figures/model_comparison.png) | 주요 모델의 3개 난수 시드 평균 ROC-AUC, PR-AUC와 Brier Score 비교 |
+| 최종 모델 비교 | [`model_comparison.png`](reports/figures/04_model_comparison.png) | 주요 모델의 3개 난수 시드 평균 ROC-AUC, PR-AUC와 Brier Score 비교 |
 | 확률 보정 곡선 | [`07_calibration_curve.png`](reports/figures/07_calibration_curve.png) | 구간별 평균 예측 확률과 실제 임신 성공률 비교 |
 | SHAP Summary Plot | [`06_shap_summary_beeswarm.png`](reports/figures/06_shap_summary_beeswarm.png) | 주요 변수의 중요도와 예측 영향 방향 확인 |
 | 연령 Dependence Plot | [`06_dependence_age.png`](reports/figures/06_dependence_age.png) | 시술 당시 나이에 따른 SHAP 값 변화 확인 |
 | 이식 배아 수 Dependence Plot | [`06_dependence_transferred_embryos.png`](reports/figures/06_dependence_transferred_embryos.png) | 이식된 배아 수에 따른 비선형적인 예측 영향 확인 |
-| 취약 환자군 오류 분석 | [`subgroup_error_analysis.png`](reports/figures/subgroup_error_analysis.png) | 총 생성 배아 수와 저장된 배아 수 구간별 위음성률과 위양성률 비교 |
+| 취약 환자군 오류 분석 | [`subgroup_error_analysis.png`](reports/figures/08_subgroup_error_analysis.png) | 총 생성 배아 수와 저장된 배아 수 구간별 위음성률과 위양성률 비교 |
 
 모델 비교 결과에서는 LightGBM, CatBoost와 Soft Voting이 전반적으로 매우 유사한 상위 성능을 보였습니다. 일부 지표에서는 LightGBM이 미세하게 앞섰지만, 차이는 매우 작았습니다. 최종적으로는 반복 실험의 안정성, 범주형 변수 처리, SHAP 기반 해석 가능성과 모델 관리 편의성을 종합하여 CatBoost를 선택했습니다.
 
@@ -910,13 +910,13 @@ SHAP Summary Plot에서는 이식된 배아 수, 시술 당시 나이, 배아 �
 
 | 구분 | 파일 | 주요 목적 |
 |---|---|---|
-| 결측치 처리 전략 비교 | [`missing_strategy_comparison.csv`](reports/tables/missing_strategy_comparison.csv) | M1, M2, M3의 3개 난수 시드 평균 성능과 표준편차 비교 |
+| 결측치 처리 전략 비교 | [`missing_strategy_comparison.csv`](reports/tables/01_missing_strategy_comparison.csv) | M1, M2, M3의 3개 난수 시드 평균 성능과 표준편차 비교 |
 | 변수 집합 비교 | [`02_feature_set_comparison.csv`](reports/tables/02_feature_set_comparison.csv) | B1, B2A, B2B, B3-lite와 B3-full의 성능 및 변수 수 비교 |
 | 최종 모델 비교 | [`04_model_comparison_three_seed_mean.csv`](reports/tables/04_model_comparison_three_seed_mean.csv) | 모델별 ROC-AUC, PR-AUC와 Brier Score의 평균 및 표준편차 비교 |
-| ALL 모델과 Subgroup 전략 비교 | [`subgroup_model_comparison_clean.csv`](reports/tables/subgroup_model_comparison_clean.csv) | ALL 단일 모델과 IVF·DI 전용 모델 기반 규칙 앙상블 비교 |
+| ALL 모델과 Subgroup 전략 비교 | [`subgroup_model_comparison_clean.csv`](reports/tables/05_subgroup_model_comparison_clean.csv) | ALL 단일 모델과 IVF·DI 전용 모델 기반 규칙 앙상블 비교 |
 | 확률 보정 결과 요약 | [`07_calibration_summary.csv`](reports/tables/07_calibration_summary.csv) | ROC-AUC, PR-AUC, Brier Score, Baseline Brier Score와 Brier Skill Score 요약 |
 | 오류 유형 요약 | [`08_error_summary.csv`](reports/tables/08_error_summary.csv) | 임계값 0.5 기준 TP, TN, FP와 FN의 개수 및 비율 확인 |
-| 하위 집단 성능 요약 | [`subgroup_performance.csv`](reports/tables/subgroup_performance.csv) | 주요 환자군별 분류·확률·오류 지표 비교 |
+| 하위 집단 성능 요약 | [`subgroup_performance.csv`](reports/tables/08_subgroup_performance.csv) | 주요 환자군별 분류·확률·오류 지표 비교 |
 
 결측치 처리 실험에서는 수치형 중앙값 대치, 범주형 `"Unknown"` 대치와 학습 데이터 기준 결측 여부 변수를 함께 사용하는 `M3`를 선택했습니다. M1과 M3의 성능 차이는 매우 작았지만, M3가 ROC-AUC와 Brier Score에서 미세한 우위를 보였고 결측 여부에 포함된 정보를 보존할 수 있다는 점을 함께 고려했습니다.
 
