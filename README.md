@@ -76,7 +76,7 @@
 
 원본 데이터는 저장소에 포함하지 않습니다.
 
-저장소의 `data/` 폴더에는 원본 데이터 대신 다음 내용을 안내하는 문서만 포함할 예정입니다.
+저장소의 `data/` 폴더에는 원본 데이터 대신 다음 내용을 안내하는 문서만 포함합니다.
 
 - 데이터의 출처와 기본 구조
 - 목표 변수 정의
@@ -334,19 +334,17 @@ CatBoost의 선정은 특정 지표에서 압도적으로 높은 결과가 나�
 
 ### 최종 성능 결과
 
-최종 성능표는 다음 형식으로 정리할 예정입니다.
+최종 CatBoost 모델은 `B3-lite` 변수 집합과 `M3` 결측치 처리 전략을 사용했습니다. 검증 데이터에서 확인한 대표 성능은 다음과 같습니다.
 
-| 모델 | 변수 집합 | 결측치 처리 | ROC-AUC | PR-AUC | Brier Score |
-|---|---|---|---:|---:|---:|
-| CatBoost | B3-lite | M3 | 추후 입력 | 추후 입력 | 추후 입력 |
+| 항목 | 결과 |
+|---|---:|
+| ROC-AUC | `0.742` |
+| PR-AUC | `0.452` |
+| Brier Skill Score | `0.137` |
 
-현재 README 작성 단계에서는 표의 구조만 먼저 확정하고, 최종 노트북에서 다시 실행해 확인한 수치를 기준으로 정확한 값을 입력합니다.
+Brier Skill Score `0.137`은 모든 환자에게 동일한 성공률을 부여하는 기준 모델보다 평균 제곱 확률 오차를 약 `13.7%` 줄였다는 의미입니다.
 
-여러 난수 시드로 반복한 모델 비교 결과가 있다면, 최종적으로는 평균과 표준편차를 함께 제시할 예정입니다.
-
-| 모델 | ROC-AUC 평균 ± 표준편차 | PR-AUC 평균 ± 표준편차 | Brier Score 평균 ± 표준편차 |
-|---|---:|---:|---:|
-| CatBoost | 추후 입력 | 추후 입력 | 추후 입력 |
+여러 난수 시드에서 수행한 모델별 평균 성능과 표준편차는 [`reports/tables/04_model_comparison_three_seed_mean.csv`](reports/tables/04_model_comparison_three_seed_mean.csv)에서 확인할 수 있습니다.
 
 ### 결과 해석
 
@@ -362,7 +360,7 @@ CatBoost의 선정은 특정 지표에서 압도적으로 높은 결과가 나�
 - IVF와 DI 하위 집단별 성능 차이
 - 모델이 상대적으로 취약한 환자군
 
-최종 성능 수치와 모델별 상세 비교 결과는 이후 `reports/tables/` 폴더에 별도의 표 파일로 저장하고, README에서 연결할 예정입니다.
+모델별 상세 비교 결과는 [`reports/tables/04_model_comparison_three_seed_mean.csv`](reports/tables/04_model_comparison_three_seed_mean.csv)에서 확인할 수 있으며, 시각적 비교는 [`reports/figures/04_model_comparison.png`](reports/figures/04_model_comparison.png)에 정리했습니다.
 
 ## 10. 확률 보정 분석
 
@@ -427,7 +425,7 @@ Brier Skill Score는 다음과 같이 계산했습니다.
 - 단순 평균 성공률보다 개인별 확률 정보를 개선함
 - 실제 임상적 확률로 사용하려면 외부 검증과 추가 보정이 필요함
 
-확률 보정 곡선과 관련 결과는 이후 `reports/figures/`와 `reports/tables/`에 저장한 뒤 README에 연결할 예정입니다.
+확률 보정 곡선은 [`reports/figures/07_calibration_curve.png`](reports/figures/07_calibration_curve.png), 주요 수치는 [`reports/tables/07_calibration_summary.csv`](reports/tables/07_calibration_summary.csv)에서 확인할 수 있습니다.
 
 ## 11. SHAP 기반 모델 해석
 
@@ -463,7 +461,7 @@ SHAP 분석에서 중요도가 높고 해석 가치가 큰 대표 변수는 다�
 
 이 변수들은 환자의 기본 특성뿐 아니라 난자 채취, 배아 생성 및 이식 과정에 관한 정보가 모델 예측에 함께 활용되고 있음을 보여줍니다.
 
-최종 SHAP 중요도 순위와 정확한 평균 절댓값은 이후 노트북의 최종 실행 결과를 기준으로 표로 저장할 예정입니다.
+대표적인 SHAP 중요도와 예측 방향은 [`reports/figures/06_shap_summary_beeswarm.png`](reports/figures/06_shap_summary_beeswarm.png)에서 확인할 수 있습니다.
 
 ### SHAP Summary Plot 해석
 
@@ -505,7 +503,7 @@ SHAP 값은 학습된 모델의 예측 구조를 설명하지만, 해당 변수�
 - 비정상적이거나 설명하기 어려운 모델 판단 탐색
 - 오류 사례와 취약 환자군 분석을 위한 변수 선정
 
-SHAP Summary Plot과 대표 Dependence Plot은 이후 `reports/figures/`에 저장하고, 변수 중요도 표는 `reports/tables/`에 저장한 뒤 README에 연결할 예정입니다.
+SHAP Summary Plot은 [`reports/figures/06_shap_summary_beeswarm.png`](reports/figures/06_shap_summary_beeswarm.png), 연령과 이식 배아 수의 대표 Dependence Plot은 각각 [`reports/figures/06_dependence_age.png`](reports/figures/06_dependence_age.png), [`reports/figures/06_dependence_transferred_embryos.png`](reports/figures/06_dependence_transferred_embryos.png)에서 확인할 수 있습니다.
 
 ## 12. 오류 분석과 취약 환자군 분석
 
@@ -592,7 +590,7 @@ SHAP 분석에서 중요도가 높았던 변수를 중심으로 구간별 성능
 
 이 결과는 최종 모델을 교체하기 위한 근거라기보다, 모델을 실제로 활용하기 전에 어떤 환자군에서 추가적인 주의가 필요한지 파악하기 위한 분석으로 사용했습니다.
 
-상세 오류 분석 결과는 이후 `reports/tables/`에 저장하고, 대표 사례 그래프는 `reports/figures/`에 정리할 예정입니다.
+오류 유형별 요약은 [`reports/tables/08_error_summary.csv`](reports/tables/08_error_summary.csv), 하위 집단별 성능은 [`reports/tables/08_subgroup_performance.csv`](reports/tables/08_subgroup_performance.csv), 대표 취약 환자군 시각화는 [`reports/figures/08_subgroup_error_analysis.png`](reports/figures/08_subgroup_error_analysis.png)에서 확인할 수 있습니다.
 
 ## 13. IVF·DI 하위 집단 분석
 
@@ -775,33 +773,19 @@ ivf-pregnancy-success-prediction/
 - 저장된 모델을 사용하는 분석에서는 학습 당시와 동일한 입력 변수 순서를 유지해야 함
 - 일부 노트북은 이전 단계에서 저장한 모델 또는 전처리 정보 파일을 사용함
 
-### 실제 파일과의 연결
+### 노트북 확인 방법
 
-GitHub에서는 각 노트북의 파일명을 클릭하여 바로 열어볼 수 있도록 링크를 추가할 예정입니다.
-
-예시는 다음과 같습니다.
-
-- [`노트북 파일명.ipynb`](notebooks/노트북_파일명.ipynb): 해당 노트북의 주요 역할
-
-README 작성이 완료된 뒤 `notebooks/` 폴더의 실제 파일명과 최종 실행 순서를 확인하여 위 목록을 정확한 링크로 교체할 예정입니다.
+노트북은 `notebooks/` 폴더에서 확인할 수 있으며, 위의 권장 실행 순서와 노트북별 역할 표를 기준으로 실험 흐름을 따라갈 수 있습니다. 각 단계의 핵심 결과는 `reports/figures/`, `reports/tables/`와 [`reports/experiment_summary.md`](reports/experiment_summary.md)에 별도로 정리했습니다.
 
 ## 17. 설치와 실행 방법
 
 본 프로젝트는 Python과 Jupyter Notebook 환경에서 실행합니다.
 
-정확한 Python 및 라이브러리 버전은 이후 `requirements.txt` 작성 단계에서 현재 실행 환경을 확인한 뒤 확정할 예정입니다.
+Python 및 라이브러리 의존성은 저장소 루트의 `requirements.txt`에서 관리합니다.
 
 ### 저장소 내려받기
 
-GitHub 공개 이후에는 다음 명령으로 저장소를 내려받을 수 있습니다.
-
-`git clone 저장소_URL`
-
-그다음 프로젝트 폴더로 이동합니다.
-
-`cd 저장소_폴더명`
-
-현재는 GitHub 저장소를 생성하기 전이므로 `저장소_URL`과 `저장소_폴더명`은 추후 실제 값으로 교체합니다.
+GitHub 저장소의 **Code** 메뉴에서 저장소 URL을 복사한 뒤 로컬 환경에 clone합니다. 이후 저장소 루트에서 가상환경 생성과 라이브러리 설치를 진행합니다.
 
 ### 가상환경 생성
 
@@ -829,7 +813,7 @@ macOS 또는 Linux 환경에서는 다음 명령을 사용합니다.
 
 원본 데이터는 공개 저장소에 포함되지 않습니다.
 
-노트북을 실행하려면 데이터 파일을 `data/` 폴더의 안내에 따라 직접 배치해야 합니다. 데이터 파일명과 세부 배치 경로는 이후 [`data/README.md`](data/README.md)에 작성할 예정입니다.
+노트북을 실행하려면 데이터 파일을 `data/` 폴더의 안내에 따라 직접 배치해야 합니다. 데이터 파일명과 세부 배치 경로는 [`data/README.md`](data/README.md)에서 확인할 수 있습니다.
 
 ### 노트북 실행
 
@@ -855,7 +839,7 @@ VS Code를 사용하는 경우 Python과 Jupyter 확장 프로그램을 설치�
 
 새로운 데이터는 학습 당시와 동일한 전처리를 적용한 뒤, 동일한 입력 변수 순서로 정렬해야 합니다.
 
-모델 파일의 공개 여부와 사용 방법은 이후 [`models/README.md`](models/README.md)에 정리할 예정입니다.
+모델 파일의 공개 범위와 재사용 방법은 [`models/README.md`](models/README.md)에서 확인할 수 있습니다.
 
 ### 실행 환경 주의사항
 
@@ -1164,7 +1148,7 @@ SHAP과 오류 분석 결과는 모델이 학습한 패턴을 설명하지만, �
 
 일부 모델 학습은 GPU 환경에서 진행했으며, 실행 환경에 따라 CPU 설정으로 변경할 수 있습니다.
 
-정확한 라이브러리 버전은 이후 `requirements.txt` 작성 단계에서 현재 프로젝트 실행 환경을 기준으로 확정할 예정입니다.
+정확한 라이브러리 버전은 저장소 루트의 `requirements.txt`에서 확인할 수 있습니다.
 
 ## 22. 저장소 안내
 
@@ -1174,7 +1158,7 @@ SHAP과 오류 분석 결과는 모델이 학습한 패턴을 설명하지만, �
 
 ### 저장소 이용 안내
 
-저장소에는 다음 항목이 포함될 예정입니다.
+저장소에는 다음 항목을 포함합니다.
 
 - 프로젝트의 전체 실험 과정을 정리한 Jupyter Notebook
 - 데이터와 저장 모델에 관한 안내 문서
@@ -1189,7 +1173,7 @@ SHAP과 오류 분석 결과는 모델이 학습한 패턴을 설명하지만, �
 
 본 프로젝트에서 학습한 모델은 연구 및 포트폴리오 목적으로 제작했습니다.
 
-모델 파일을 저장소에 공개하는 경우에도 다음 사항을 준수해야 합니다.
+모델 파일은 공개 저장소에서 제외하며, 로컬에서 저장 모델을 재사용할 때는 다음 사항을 준수해야 합니다.
 
 - 학습 당시와 동일한 변수 구성 및 순서 사용
 - 동일한 결측치 처리 방식 적용
@@ -1209,7 +1193,7 @@ SHAP과 오류 분석 결과는 모델이 학습한 패턴을 설명하지만, �
 - API 키, 비밀번호 및 환경 변수
 - 불필요한 대용량 모델과 임시 파일
 
-공개 제외 대상은 `.gitignore`에 등록하고, GitHub에 업로드하기 전에 Git 추적 대상을 별도로 점검할 예정입니다.
+공개 제외 대상은 `.gitignore`에 등록하여 Git 추적에서 제외합니다.
 
 ### 의료적 사용 제한
 
